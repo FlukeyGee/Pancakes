@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hello Marley Moo Moos — Fluffy Pancakes</title>
+
+  <!-- Mobile & Pinned Web App Meta Tags -->
+  <meta name="theme-color" content="#163A5F" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Marley Pancakes" />
+
+  <!-- App Icon (Marley over pancakes) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23F9F4EA'/%3E%3Ccircle cx='96' cy='76' r='36' fill='%231E232A'/%3E%3Cellipse cx='56' cy='78' rx='18' ry='28' fill='%231E232A'/%3E%3Cellipse cx='136' cy='78' rx='18' ry='28' fill='%231E232A'/%3E%3Ccircle cx='96' cy='116' r='14' fill='%235DA9E9'/%3E%3Ccircle cx='96' cy='128' r='8' fill='%23F2C14E'/%3E%3Crect x='46' y='142' width='100' height='16' rx='8' fill='%23D99B43'/%3E%3Crect x='52' y='156' width='88' height='14' rx='7' fill='%23C6852B'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23F9F4EA'/%3E%3Ccircle cx='96' cy='76' r='36' fill='%231E232A'/%3E%3Cellipse cx='56' cy='78' rx='18' ry='28' fill='%231E232A'/%3E%3Cellipse cx='136' cy='78' rx='18' ry='28' fill='%231E232A'/%3E%3Ccircle cx='96' cy='116' r='14' fill='%235DA9E9'/%3E%3Ccircle cx='96' cy='128' r='8' fill='%23F2C14E'/%3E%3Crect x='46' y='142' width='100' height='16' rx='8' fill='%23D99B43'/%3E%3Crect x='52' y='156' width='88' height='14' rx='7' fill='%23C6852B'/%3E%3C/svg%3E" />
+
+  <!-- Linked Companion Web App Manifest -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <style>
+    :root {
+      --cream: #F9F4EA;
+      --cream-dark: #F1E8D7;
+      --card: #FFFFFF;
+      --tan: #E4D5BE;
+      --navy: #163A5F;
+      --navy-light: #23507D;
+      --sky: #5DA9E9;
+      --gold: #F2C14E;
+      --gold-soft: #FFF7DF;
+      --ink: #24303C;
+      --muted: #64748B;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+    }
+
+    .app {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 14px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--tan);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 3px 10px rgba(22, 58, 95, 0.05);
+    }
+
+    /* Header */
+    .header-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      flex-wrap: wrap;
+    }
+
+    .mascot-wrap {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: var(--cream);
+      border: 2px solid var(--tan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .mascot-wrap svg {
+      width: 60px;
+      height: 60px;
+      display: block;
+    }
+
+    .header-text {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .brand {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin: 0 0 2px;
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--navy);
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 4px 0 0;
+      font-weight: 600;
+    }
+
+    .unit-toggle {
+      display: inline-flex;
+      background: var(--cream);
+      border: 2px solid var(--tan);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .unit-btn {
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .unit-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    /* Install Banner */
+    .install-card {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .install-card[hidden] {
+      display: none !important;
+    }
+
+    .install-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .install-copy {
+      flex: 1;
+      min-width: 180px;
+      font-size: 13px;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .install-copy span {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .install-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .install-btn {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .dismiss-btn {
+      background: transparent;
+      border: 1.5px solid var(--tan);
+      color: var(--navy);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .install-help {
+      font-size: 12px;
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 0;
+    }
+
+    .install-help[hidden] {
+      display: none !important;
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .stack-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--cream);
+      border: 1.5px solid var(--tan);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Scaler Controls */
+    .scaler {
+      background: var(--cream);
+      border: 1.5px solid var(--tan);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .step-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid var(--tan);
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-btn:active {
+      transform: scale(0.96);
+    }
+
+    .count-display {
+      text-align: center;
+      flex: 1;
+    }
+
+    .count-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .count-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy);
+      margin: 4px 0 10px;
+      cursor: pointer;
+    }
+
+    .presets {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      border: 1.5px solid var(--tan);
+      background: #FFFFFF;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .egg-tip {
+      margin-top: 10px;
+      background: #FFFFFF;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Ingredients Bowls */
+    .bowls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .bowls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bowl {
+      background: var(--cream);
+      border: 1.5px solid var(--tan);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .bowl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px dashed var(--tan);
+    }
+
+    .bowl-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .bowl-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sky);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ing-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ing-item label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      font-size: 13.5px;
+      user-select: none;
+    }
+
+    .ing-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--navy);
+      background: #FFFFFF;
+      flex-shrink: 0;
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .ing-item input[type="checkbox"]::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      transform: scale(0);
+      transition: 120ms transform ease-in-out;
+      box-shadow: inset 1em 1em #FFFFFF;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+
+    .ing-item input[type="checkbox"]:checked {
+      background: var(--navy);
+    }
+
+    .ing-item input[type="checkbox"]:checked::before {
+      transform: scale(1);
+    }
+
+    .ing-text {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .ing-item input:checked + .ing-text {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    .ing-name {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ing-qty {
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+      font-size: 13px;
+    }
+
+    /* Steps Grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-card {
+      background: var(--cream);
+      border: 1.5px solid var(--tan);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-body h3 {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .step-body p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .tip-bar {
+      margin-top: 12px;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .tip-bar strong {
+      font-weight: 900;
+    }
+
+    .reset-btn {
+      border: 1.5px solid var(--tan);
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <!-- Header -->
+    <header class="card header-card">
+      <div class="mascot-wrap" aria-hidden="true">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="32" cy="48" rx="14" ry="20" fill="#1E232A"/>
+          <ellipse cx="88" cy="48" rx="14" ry="20" fill="#1E232A"/>
+          <circle cx="60" cy="46" r="24" fill="#1E232A"/>
+          <path d="M46 28 Q60 18 74 28" stroke="#2D343E" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="51" cy="43" r="3.2" fill="#FFFFFF"/>
+          <circle cx="69" cy="43" r="3.2" fill="#FFFFFF"/>
+          <circle cx="51" cy="43" r="1.7" fill="#111827"/>
+          <circle cx="69" cy="43" r="1.7" fill="#111827"/>
+          <ellipse cx="60" cy="53" rx="6" ry="4.5" fill="#0F172A"/>
+          <ellipse cx="58" cy="51.5" rx="1.8" ry="1.1" fill="#94A3B8"/>
+          <path d="M44 65 Q60 73 76 65" stroke="#5DA9E9" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle cx="60" cy="74" r="6.5" fill="#F2C14E"/>
+          <ellipse cx="60" cy="96" rx="34" ry="10" fill="#C6852B"/>
+          <ellipse cx="60" cy="89" rx="32" ry="9" fill="#D99B43"/>
+          <rect x="52" y="80" width="16" height="8" rx="3" fill="#FDE68A"/>
+        </svg>
+      </div>
+
+      <div class="header-text">
+        <p class="brand">Hello Marley Moo Moos</p>
+        <h1 class="title">Fluffy Pancakes</h1>
+        <p class="subtitle">Chef Marley • Scratch Method • Stack of 3</p>
+      </div>
+
+      <div class="unit-toggle" role="group" aria-label="Units">
+        <button type="button" class="unit-btn active" id="btn-uk">UK (g / ml)</button>
+        <button type="button" class="unit-btn" id="btn-us">US (cups / tbsp)</button>
+      </div>
+    </header>
+
+    <!-- One-Time Install Banner -->
+    <section class="install-card" id="install-card" hidden>
+      <div class="install-row">
+        <div class="install-copy">
+          Add Marley Pancakes to your phone
+          <span>Opens like a standalone recipe app with the Marley icon.</span>
+        </div>
+        <div class="install-actions">
+          <button type="button" class="install-btn" id="install-btn">Install App</button>
+          <button type="button" class="dismiss-btn" id="dismiss-btn" aria-label="Dismiss">&times;</button>
+        </div>
+      </div>
+      <p class="install-help" id="install-help" hidden>
+        On Android Chrome: tap <strong>⋮</strong> → <strong>Install app</strong> (or <strong>Add to Home screen</strong>). On iPhone Safari: tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.
+      </p>
+    </section>
+
+    <!-- Card 1: You'll Need... -->
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title">You'll Need...</h2>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="stack-badge" id="stack-badge">4 stacks of 3</span>
+          <button type="button" class="reset-btn" id="reset-checks">Reset ticks</button>
+        </div>
+      </div>
+
+      <div class="scaler">
+        <div class="stepper-row">
+          <button type="button" class="step-btn" id="dec-btn" aria-label="Decrease pancakes">&minus;</button>
+          <div class="count-display">
+            <div class="count-num" id="count-num">12</div>
+            <div class="count-label">pancakes</div>
+          </div>
+          <button type="button" class="step-btn" id="inc-btn" aria-label="Increase pancakes">+</button>
+        </div>
+
+        <input type="range" id="range-input" min="2" max="36" step="1" value="12" aria-label="Number of pancakes" />
+
+        <div class="presets">
+          <button type="button" class="preset-btn" data-count="4">4</button>
+          <button type="button" class="preset-btn" data-count="8">8</button>
+          <button type="button" class="preset-btn active" data-count="12">12</button>
+          <button type="button" class="preset-btn" data-count="20">20</button>
+        </div>
+
+        <div class="egg-tip" id="egg-tip"></div>
+      </div>
+
+      <div class="bowls">
+        <div class="bowl">
+          <div class="bowl-head">
+            <h3 class="bowl-title">Dry Bowl</h3>
+            <span class="bowl-sub">Whisk first</span>
+          </div>
+          <ul class="ing-list" id="dry-list"></ul>
+        </div>
+
+        <div class="bowl">
+          <div class="bowl-head">
+            <h3 class="bowl-title">Wet Bowl</h3>
+            <span class="bowl-sub">Whisk smooth</span>
+          </div>
+          <ul class="ing-list" id="wet-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card 2: Let's Cook! -->
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title">Let's Cook!</h2>
+        <span class="stack-badge">Medium-Low Heat</span>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Whisk Dry</h3>
+            <p>Whisk flour, sugar, baking powder, bicarb and salt in a large bowl so there are no pockets.</p>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Instant Buttermilk</h3>
+            <p>Stir milk and vinegar together in a jug and rest for 5 mins. Whisk in oil, vanilla and eggs.</p>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Gentle Fold</h3>
+            <p>Pour wet into dry and fold lightly with a spatula until just combined. Lumps are good—don't overmix!</p>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Bubble &amp; Flip</h3>
+            <p>Melt a knob of butter on medium-low. Spoon batter in, flip once bubbles pop and edges look set (about 2 mins each side).</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="tip-bar">
+        <strong>Chef Marley's Tip:</strong> Keep cooked pancakes warm on a baking tray in a low oven (~90°C) while you finish the batch. Don't press them down with the spatula or you'll squash the fluff!
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const BASE_COUNT = 12;
+    let count = 12;
+    let unit = 'uk';
+
+    const DRY_ITEMS = [
+      { id: 'flour', name: 'Plain flour', uk: 240, ukUnit: 'g', us: 2, usUnit: 'cups', roundUk: 5 },
+      { id: 'sugar', name: 'Caster sugar', uk: 25, ukUnit: 'g', us: 2, usUnit: 'tbsp', roundUk: 1 },
+      { id: 'bp', name: 'Baking powder', uk: 12, ukUnit: 'g', us: 3, usUnit: 'tsp', roundUk: 1, extraUk: { val: 3, unit: 'tsp' } },
+      { id: 'bicarb', name: 'Bicarbonate of soda', uk: 3, ukUnit: 'g', us: 0.75, usUnit: 'tsp', roundUk: 0.5, extraUk: { val: 0.75, unit: 'tsp' } },
+      { id: 'salt', name: 'Fine salt', uk: 4, ukUnit: 'g', us: 0.75, usUnit: 'tsp', roundUk: 0.5, extraUk: { val: 0.75, unit: 'tsp' } }
+    ];
+
+    const WET_ITEMS = [
+      { id: 'milk', name: 'Whole milk', uk: 300, ukUnit: 'ml', us: 1.25, usUnit: 'cups', roundUk: 5 },
+      { id: 'vinegar', name: 'Apple cider vinegar', uk: 15, ukUnit: 'ml', us: 1, usUnit: 'tbsp', roundUk: 1, extraUk: { val: 1, unit: 'tbsp' } },
+      { id: 'oil', name: 'Neutral oil', uk: 45, ukUnit: 'ml', us: 3, usUnit: 'tbsp', roundUk: 1, extraUk: { val: 3, unit: 'tbsp' } },
+      { id: 'vanilla', name: 'Vanilla extract', uk: 5, ukUnit: 'ml', us: 1, usUnit: 'tsp', roundUk: 0.5, extraUk: { val: 1, unit: 'tsp' } },
+      { id: 'eggs', name: 'Large eggs', isEgg: true, uk: 2, us: 2 },
+      { id: 'butter', name: 'Salted butter (cooking)', uk: 40, ukUnit: 'g', us: 3, usUnit: 'tbsp', roundUk: 5, extraUk: { val: 3, unit: 'tbsp' } }
+    ];
+
+    function fmtNum(n) {
+      if (Math.abs(n - Math.round(n)) < 0.06) return String(Math.round(n));
+      const fracMap = [
+        [0.25, '¼'],
+        [0.33, '⅓'],
+        [0.5, '½'],
+        [0.67, '⅔'],
+        [0.75, '¾']
+      ];
+      const whole = Math.floor(n);
+      const rem = n - whole;
+      for (const [val, sym] of fracMap) {
+        if (Math.abs(rem - val) < 0.09) {
+          return whole > 0 ? `${whole} ${sym}` : sym;
+        }
+      }
+      return n.toFixed(1).replace(/\.0$/, '');
+    }
+
+    function roundTo(val, step) {
+      return Math.round(val / step) * step;
+    }
+
+    function formatQty(item, ratio) {
+      if (item.isEgg) {
+        const eggs = item.uk * ratio;
+        return eggs < 1 ? fmtNum(eggs) : eggs.toFixed(1).replace(/\.0$/, '');
+      }
+      if (unit === 'uk') {
+        const scaled = item.uk * ratio;
+        const val = item.roundUk >= 1 ? Math.max(1, roundTo(scaled, item.roundUk)) : roundTo(scaled, item.roundUk);
+        let out = `${fmtNum(val)}${item.ukUnit}`;
+        if (item.extraUk) {
+          const ex = item.extraUk.val * ratio;
+          out += ` (${fmtNum(ex)} ${item.extraUk.unit})`;
+        }
+        return out;
+      } else {
+        const scaled = item.us * ratio;
+        const unitLabel = (scaled > 1 && item.usUnit === 'cup') ? 'cups' : item.usUnit;
+        return `${fmtNum(scaled)} ${unitLabel}`;
+      }
+    }
+
+    function renderList(elId, items, ratio) {
+      const list = document.getElementById(elId);
+      const checked = {};
+      list.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        checked[cb.dataset.id] = cb.checked;
+      });
+      list.innerHTML = items.map(item => `
+        <li class="ing-item">
+          <label>
+            <input type="checkbox" data-id="${item.id}" ${checked[item.id] ? 'checked' : ''} />
+            <span class="ing-text">
+              <span class="ing-name">${item.name}</span>
+              <span class="ing-qty">${formatQty(item, ratio)}</span>
+            </span>
+          </label>
+        </li>
+      `).join('');
+    }
+
+    function updateUI() {
+      const ratio = count / BASE_COUNT;
+      document.getElementById('count-num').textContent = count;
+      document.getElementById('range-input').value = count;
+      const stacks = (count / 3).toFixed(1).replace(/\.0$/, '');
+      document.getElementById('stack-badge').textContent = `${stacks} stack${stacks === '1' ? '' : 's'} of 3`;
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.count) === count);
+      });
+
+      const eggsExact = 2 * ratio;
+      const wholeEggs = Math.floor(eggsExact);
+      const remEgg = eggsExact - wholeEggs;
+      const eggTip = document.getElementById('egg-tip');
+      if (Math.abs(remEgg) < 0.08) {
+        eggTip.textContent = `Egg tip: Crack ${Math.round(eggsExact)} whole large egg${Math.round(eggsExact) === 1 ? '' : 's'}.`;
+      } else {
+        eggTip.textContent = `Egg tip: Whisk 1 extra egg in a cup and use about ${Math.round(remEgg * 100)}% of it${wholeEggs > 0 ? ` alongside ${wholeEggs} whole egg${wholeEggs === 1 ? '' : 's'}` : ''}.`;
+      }
+
+      renderList('dry-list', DRY_ITEMS, ratio);
+      renderList('wet-list', WET_ITEMS, ratio);
+    }
+
+    document.getElementById('dec-btn').addEventListener('click', () => {
+      if (count > 2) { count--; updateUI(); }
+    });
+    document.getElementById('inc-btn').addEventListener('click', () => {
+      if (count < 36) { count++; updateUI(); }
+    });
+    document.getElementById('range-input').addEventListener('input', (e) => {
+      count = Number(e.target.value);
+      updateUI();
+    });
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        count = Number(btn.dataset.count);
+        updateUI();
+      });
+    });
+    document.getElementById('btn-uk').addEventListener('click', () => {
+      unit = 'uk';
+      document.getElementById('btn-uk').classList.add('active');
+      document.getElementById('btn-us').classList.remove('active');
+      updateUI();
+    });
+    document.getElementById('btn-us').addEventListener('click', () => {
+      unit = 'us';
+      document.getElementById('btn-us').classList.add('active');
+      document.getElementById('btn-uk').classList.remove('active');
+      updateUI();
+    });
+    document.getElementById('reset-checks').addEventListener('click', () => {
+      document.querySelectorAll('.ing-list input[type="checkbox"]').forEach(cb => cb.checked = false);
+    });
+
+    updateUI();
+
+    /* One-Time Install App Banner & Service Worker */
+    const INSTALL_DISMISSED_KEY = 'marley_pancakes_install_dismissed';
+    let deferredPrompt = null;
+
+    function isStandaloneMode() {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+        || window.navigator.standalone === true;
+    }
+
+    function isInstallDismissed() {
+      try {
+        return localStorage.getItem(INSTALL_DISMISSED_KEY) === '1';
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function setInstallDismissed() {
+      try {
+        localStorage.setItem(INSTALL_DISMISSED_KEY, '1');
+      } catch (err) {}
+    }
+
+    function showInstallBanner() {
+      if (isStandaloneMode() || isInstallDismissed()) return;
+      const card = document.getElementById('install-card');
+      if (card) card.hidden = false;
+    }
+
+    function dismissInstallBanner() {
+      setInstallDismissed();
+      const card = document.getElementById('install-card');
+      if (card) card.hidden = true;
+    }
+
+    async function handleInstallClick() {
+      const help = document.getElementById('install-help');
+      if (deferredPrompt) {
+        try {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          if (outcome === 'accepted') dismissInstallBanner();
+        } catch (err) {
+          if (help) help.hidden = false;
+        }
+      } else if (help) {
+        help.hidden = !help.hidden;
+      }
+    }
+
+    document.getElementById('install-btn').addEventListener('click', handleInstallClick);
+    document.getElementById('dismiss-btn').addEventListener('click', dismissInstallBanner);
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+      showInstallBanner();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      dismissInstallBanner();
+    });
+
+    showInstallBanner();
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    }
+  </script>
+</body>
+</html>
